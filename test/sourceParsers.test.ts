@@ -20,6 +20,13 @@ test('PMMS: an earlier week parses to the figure published for it', () => {
   assert.deepEqual(parsePmmsCsv(upTo917), { date: '2026-09-17', rate30: 6.95 });
 });
 
+test('PMMS: quoted cells (Freddie Mac quotes recent rows) parse to the newest week', () => {
+  // Nov 2026: recent rows became "11/25/2026","7.21",... The unquoted-only parser skipped them
+  // and silently reported a 2022 week as latest, so the weekly job never opened a PR.
+  const csv = 'date,pmms30,pmms30p\n11/10/2022,7.08, \n"11/19/2026","7.28",""\n"11/25/2026","7.21",""\n';
+  assert.deepEqual(parsePmmsCsv(csv), { date: '2026-11-25', rate30: 7.21 });
+});
+
 test('PMMS: skips trailing rows without a 30-year rate, rejects a changed header', () => {
   assert.equal(parsePmmsCsv('date,pmms30\n1/2/2026,6.5\n1/9/2026,\n').date, '2026-01-02');
   assert.throws(() => parsePmmsCsv('week,rate\n1/2/2026,6.5\n'), /header changed/);
