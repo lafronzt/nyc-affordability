@@ -23,7 +23,8 @@ export function parsePmmsCsv(csv: string): PmmsWeek {
   const ri = header.indexOf('pmms30');
   if (di < 0 || ri < 0) throw new Error(`PMMS CSV header changed: ${lines[0]}`);
   for (let i = lines.length - 1; i > 0; i--) {
-    const cells = lines[i].split(',');
+    // Recent rows are quoted ("11/25/2026","7.21"), older ones are not.
+    const cells = lines[i].split(',').map((c) => c.trim().replace(/^"(.*)"$/, '$1'));
     const rate = Number(cells[ri]);
     const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((cells[di] ?? '').trim());
     if (!m || !cells[ri]?.trim() || !Number.isFinite(rate)) continue;
