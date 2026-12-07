@@ -11,6 +11,10 @@ sources:
     url: "https://rentguidelinesboard.cityofnewyork.us/2025-26-apartment-loft-order-57/"
   - label: "NYC311: Rent Increases"
     url: "https://portal.311.nyc.gov/article/?kanumber=KA-03296"
+  - label: "amNewYork: Mamdani's rent freeze survives landlord lawsuit (November 25, 2026)"
+    url: "https://www.amny.com/politics/mamdanis-rent-freeze-survives-landlord/"
+  - label: "Insurance Journal: Judge Clears New York Rent Freeze (November 30, 2026)"
+    url: "https://insurancejournal.com/news/east/2026/11/30/893871.htm"
 relatedTerms:
   - nyc-40x-rule
   - fare-act
