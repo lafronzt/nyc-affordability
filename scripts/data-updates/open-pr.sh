@@ -51,3 +51,7 @@ else
     git push -q --force origin "$BRANCH"
   fi
 fi
+
+# GitHub doesn't run `pull_request` workflows for pushes made with the workflow
+# token, so start the tests on the branch head. Needs `actions: write`.
+gh workflow run test.yml --ref "$BRANCH"

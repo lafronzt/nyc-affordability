@@ -1,0 +1,31 @@
+# Tests and build on every pull request and on main. Data-update PRs are
+# opened with the workflow token, which doesn't trigger `pull_request`, so
+# scripts/data-updates/open-pr.sh dispatches this workflow on their branch.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

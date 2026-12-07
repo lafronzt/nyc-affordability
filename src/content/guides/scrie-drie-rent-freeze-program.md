@@ -2,7 +2,7 @@
 title: "NYC Rent Freeze Program: How SCRIE and DRIE Work"
 metaDescription: "SCRIE and DRIE freeze rent for NYC seniors 62+ and tenants with disabilities earning $50,000 or less. Eligibility, the one-third test, and how to apply."
 intro: "If you're 62 or older, or you receive certain disability benefits, and your household lives on $50,000 a year or less in a rent-regulated apartment, the city will stop your rent from going up, and send the landlord a tax credit for the difference. Here's who qualifies, how the frozen amount is set, and how to apply and stay in."
-updated: "2026-10-03"
+updated: "2026-12-07"
 category: "affordable-housing"
 sources:
   - label: "NYC Department of Finance: Rent Freeze Program eligibility (SCRIE and DRIE)"
@@ -25,6 +25,8 @@ relatedTerms:
   - renewal-lease
   - preferential-rent
   - hdfc-co-op
+  - rent-freeze-program-scrie-drie
+  - succession-rights
 cta:
   heading: "See how your rent stacks up against your income"
   body: "The Rent Affordability Calculator shows what share of your income a given rent takes, which is the same math behind the Rent Freeze one-third test."
@@ -84,7 +86,7 @@ A hypothetical 70-year-old in a rent-stabilized one-bedroom with $36,000 of hous
 
 So they pay $1,400 instead of $1,442, a calculated saving of **$42 a month, or $504 a year**, with the landlord collecting the other $42 as a tax credit.
 
-Now the timing wrinkle. Order #58 sets 0% for one- and two-year renewals commencing October 1, 2026 through September 30, 2027 (landlords are challenging it in court; the [RGB entry](/glossary/rent-guidelines-board/) tracks the status), so their next renewal, if it falls in that window, adds nothing this cycle, and the gap stays $42. The freeze earns its keep in years when the RGB does vote increases. Purely as an illustration: if their legal rent rose 3% at each of two later renewals, it would reach about $1,529.82, while they'd still pay $1,400, a calculated gap of about $129.82 a month. Future RGB votes are unknown; this isn't a forecast.
+Now the timing wrinkle. Order #58 sets 0% for one- and two-year renewals commencing October 1, 2026 through September 30, 2027 (a state judge dismissed the landlords' challenge on November 25, 2026; see the [RGB entry](/glossary/rent-guidelines-board/)), so their next renewal, if it falls in that window, adds nothing this cycle, and the gap stays $42. The freeze earns its keep in years when the RGB does vote increases. Purely as an illustration: if their legal rent rose 3% at each of two later renewals, it would reach about $1,529.82, while they'd still pay $1,400, a calculated gap of about $129.82 a month. Future RGB votes are unknown; this isn't a forecast.
 
 ## How to apply
 

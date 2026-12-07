@@ -11,6 +11,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write # start the Test workflow on the PR branch
 
 concurrency:
   group: data-check-ami

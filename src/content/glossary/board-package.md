@@ -2,7 +2,7 @@
 term: "Board Package"
 shortDefinition: "The application dossier a NYC co-op buyer submits for board approval: financials, references, and personal statements, reviewed after mortgage approval is already in hand."
 metaDescription: "A NYC co-op board package is the financial and personal application every buyer submits for board approval. See what goes in it and how the process works."
-updated: "2026-08-12"
+updated: "2026-12-07"
 category: "coop"
 sources:
   - label: "Skybriz: NYC Co-op Board Package Checklist"
@@ -12,6 +12,7 @@ sources:
 relatedTerms:
   - post-closing-liquidity
   - debt-to-income-ratio-dti
+  - coop-application-timeline-law
 relatedGuides:
   - coop-board-approval-process
 relatedCalculators:
@@ -23,4 +24,4 @@ Getting a mortgage approved is a separate hurdle from getting a co-op board's ap
 
 ## What boards actually check
 
-Boards are looking for the same two things a lender checks (debt-to-income ratio and post-closing liquidity), but often apply stricter thresholds than a bank would. See the [board approval guide](/guides/coop-board-approval-process/) for typical processing fees and timelines, or check whether you'd clear a typical board's DTI and reserve bar before investing time in a package on the [Co-op Calculator](/coop/).
+Boards are looking for the same two things a lender checks (debt-to-income ratio and post-closing liquidity), but often apply stricter thresholds than a bank would. See the [board approval guide](/guides/coop-board-approval-process/) for typical processing fees and timelines, including the [deadlines boards have had to meet since July 2026](/glossary/coop-application-timeline-law/), or check whether you'd clear a typical board's DTI and reserve bar before investing time in a package on the [Co-op Calculator](/coop/).
