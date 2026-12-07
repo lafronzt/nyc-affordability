@@ -2,7 +2,7 @@
 title: "NYC Co-op and Condo Property Tax Abatement Explained"
 metaDescription: "NYC's co-op/condo abatement cuts property tax 17.5% to 28.1% for primary residences. See who qualifies, how it reaches co-op vs condo owners, and its status."
 intro: "New York City taxes co-ops and condos more heavily than comparable small homes, and the co-op/condo abatement exists to shave some of that back. You don't apply for it yourself, you don't get a check, and whether you see it at all depends on your board filing paperwork every February."
-updated: "2026-10-03"
+updated: "2026-12-07"
 category: "buying"
 sources:
   - label: "NYC Department of Finance: Cooperative and Condominium Property Tax Abatement"
@@ -25,6 +25,7 @@ relatedTerms:
   - common-charges
   - special-assessment
   - star-exemption
+  - coop-condo-tax-abatement
 cta:
   heading: "Run your carrying costs with the real tax number"
   body: "Use the condo calculator with your unit's property tax after the abatement, or the co-op calculator with the maintenance figure the building actually bills."

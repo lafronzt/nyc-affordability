@@ -2,7 +2,7 @@
 title: "What Is AMI in NYC? Housing Connect Bands Explained"
 metaDescription: "AMI (Area Median Income) sets every income limit on NYC's Housing Connect affordable housing lottery. See HPD's 2026 income table by household size and how bands from 30% to 130% AMI work."
 intro: "Every affordable apartment listed on NYC's Housing Connect lottery is tagged with an AMI band (30%, 60%, 100%, whatever it is), and that single number determines both who's eligible and what the rent will be. Here's what AMI actually measures, the current income limits by household size, and how a band translates into a real rent."
-updated: "2026-10-03"
+updated: "2026-12-07"
 category: "affordable-housing"
 sources:
   - label: "NYC HPD: Area Median Income (2026 New York City Area AMI chart)"
@@ -15,6 +15,7 @@ sources:
     url: "https://housingconnect.nyc.gov"
 relatedTerms:
   - ami-area-median-income
+  - housing-connect
 cta:
   heading: "Find your AMI percentage and eligible bands"
   body: "The affordable housing calculator takes your household size and income and shows your exact AMI percentage, which bands you qualify for, and the max rent at each one."

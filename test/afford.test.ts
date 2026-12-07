@@ -11,7 +11,7 @@ import { calcMortgageRecordingTax } from '../src/lib/calc.ts';
 
 // Golden fixtures for the build-time affordability engine behind the homepage
 // table, /income/, /buy/, /rent/<n>/, and neighborhood pages. Values were
-// captured from the current engine at default assumptions (7.4% / 30yr /
+// captured from the current engine at default assumptions (7.21% / 30yr /
 // 20% down; co-op 28% DTI + $1,200 maint; condo 43% DTI + $2,325 carrying)
 // and spot-checked by hand. If a sourced default changes (e.g. the mortgage
 // rate), these goldens are expected to change with it. Update them in the
@@ -29,12 +29,12 @@ test('rent: 40x rule both directions', () => {
 
 test('DTI ceilings at representative incomes (homepage / income-page goldens)', () => {
   const cases: [number, 'coop' | 'condo', number][] = [
-    [75_000, 'coop', 99_295.21],
-    [75_000, 'condo', 65_444.57],
-    [150_000, 'coop', 415_234.53],
-    [150_000, 'condo', 550_637.09],
-    [250_000, 'coop', 836_486.95],
-    [250_000, 'condo', 1_197_560.45],
+    [75_000, 'coop', 101_182.50],
+    [75_000, 'condo', 66_688.47],
+    [150_000, 'coop', 423_126.84],
+    [150_000, 'condo', 561_102.98],
+    [250_000, 'coop', 852_385.94],
+    [250_000, 'condo', 1_220_322.32],
   ];
   for (const [income, type, expected] of cases) {
     near(maxAffordablePrice({ annualIncome: income, propertyType: type }).maxPrice, expected);
@@ -49,7 +49,7 @@ test('DTI ceiling is zero when carrying costs alone exceed the DTI budget', () =
 test('monthly debt lowers the DTI ceiling', () => {
   const base = maxAffordablePrice({ annualIncome: 150_000, propertyType: 'condo' }).maxPrice;
   const withDebt = maxAffordablePrice({ annualIncome: 150_000, propertyType: 'condo', otherDebts: 500 }).maxPrice;
-  near(withDebt, 460_368.72);
+  near(withDebt, 469_118.88);
   assert.ok(base - withDebt > 90_000);
 });
 
@@ -63,10 +63,10 @@ test('DTI boundary: income from requiredIncomeForPrice round-trips to the same m
 });
 
 test('required income at representative prices', () => {
-  near(requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'coop' }).annualIncomeNeeded, 170_122.25);
-  near(requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'condo' }).annualIncomeNeeded, 142_172.63);
-  near(requiredIncomeForPrice({ targetPrice: 1_000_000, propertyType: 'coop' }).annualIncomeNeeded, 288_815.93);
-  near(requiredIncomeForPrice({ targetPrice: 1_500_000, propertyType: 'condo' }).annualIncomeNeeded, 296_750.44);
+  near(requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'coop' }).annualIncomeNeeded, 167_908.34);
+  near(requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'condo' }).annualIncomeNeeded, 140_731.01);
+  near(requiredIncomeForPrice({ targetPrice: 1_000_000, propertyType: 'coop' }).annualIncomeNeeded, 284_388.10);
+  near(requiredIncomeForPrice({ targetPrice: 1_500_000, propertyType: 'condo' }).annualIncomeNeeded, 292_425.59);
 });
 
 test('mansion tax threshold shows up in cash needed at exactly $1M', () => {
@@ -82,7 +82,7 @@ test('mansion tax threshold shows up in cash needed at exactly $1M', () => {
 test('co-op reserves = 12 months of P&I + maintenance; condo reserves off by default', () => {
   const coop = requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'coop' });
   near(coop.estimatedReserves, 12 * (coop.monthlyPI + coop.monthlyCarrying));
-  near(coop.estimatedReserves, 47_634.23);
+  near(coop.estimatedReserves, 47_014.33);
   assert.equal(requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'condo' }).estimatedReserves, 0);
 });
 
@@ -102,5 +102,5 @@ test('co-op fixed closing costs match the /coop/ calculator defaults ($8,050)', 
   assert.equal(DEFAULT_ASSUMPTIONS.coopFixedClosingCosts, 8_050);
   const coop = requiredIncomeForPrice({ targetPrice: 500_000, propertyType: 'coop' });
   near(coop.estimatedClosingCosts, 8_050 + 2_500); // + 0.5% variable
-  near(coop.estimatedCashNeeded, 100_000 + 10_550 + 47_634.23);
+  near(coop.estimatedCashNeeded, 100_000 + 10_550 + 47_014.33);
 });

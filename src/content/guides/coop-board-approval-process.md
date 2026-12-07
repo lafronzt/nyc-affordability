@@ -2,11 +2,13 @@
 title: "How NYC Co-op Board Approval and the Board Package Work"
 metaDescription: "NYC co-op boards can reject a buyer without giving a reason. See what goes into a board package, how the interview works, typical processing fees, and how long approval actually takes."
 intro: "Getting a co-op board's approval is a separate hurdle from qualifying for a mortgage. A lender can approve your financing and a board can still reject you, without explanation, for reasons that have nothing to do with your ability to pay. Here's what the process actually involves."
-updated: "2026-08-11"
+updated: "2026-12-07"
 category: "coop"
 sources:
   - label: "Skybriz: NYC Co-op Board Package Checklist"
     url: "https://www.skybriz.com/insights/nyc-co-op-board-package-checklist/"
+  - label: "Brick Underground: Co-op boards' new timeline to approve or reject applications (February 20, 2026)"
+    url: "https://www.brickunderground.com/buy/co-op-boards-new-timeline-approve-reject-applications-nyc"
   - label: "CooperatorNews New York: The Board Approval Process"
     url: "https://cooperatornews.com/article/the-board-approval-process"
   - label: "StreetEasy: Debt to Income Ratio for Co-op Boards"
@@ -19,6 +21,8 @@ relatedTerms:
   - post-closing-liquidity
   - sponsor-unit
   - coop-sublet-policy
+  - coop-application-timeline-law
+  - recognition-agreement
 cta:
   heading: "Check your numbers before you apply"
   body: "The co-op calculator models the same DTI and reserve math a board applies, so you can see whether you clear a typical board's bar before you invest time in a package."
@@ -65,6 +69,17 @@ A strong package clears both bars with room to spare; boards routinely reject ap
 
 Once a complete package is submitted, board review commonly takes **4-8 weeks** end to end (package review, interview scheduling, the interview itself, and a board vote), though this varies widely by building and how frequently the board meets. An incomplete or disorganized package is the single most common cause of delay; missing documents typically send a package back for resubmission rather than being waived, adding weeks to the timeline.
 
+## The legal deadlines (since July 28, 2026)
+
+The city's [Cooperative Application Timeline Law](/glossary/coop-application-timeline-law/) now puts limits on how long a board can sit on an application. As reported by Brick Underground:
+
+- The board or managing agent has **15 days** to say whether a package is complete and what's missing. If it says nothing, the application is considered complete.
+- It then has **45 days** to approve or reject, with one extension of up to **14 days**. The clock can pause for a published July and August recess.
+- HPD can fine a co-op $1,000 for a first violation, $1,500 for a second, and $2,000 for each one after.
+- It doesn't cover HDFC or Mitchell-Lama co-ops, buildings with fewer than 10 apartments, or condos.
+
+A missed decision deadline isn't stated to count as an approval.
+
 ## If you're rejected
 
-Co-op boards are not required to give a reason for rejecting an applicant, and in practice rarely do. There's generally no formal appeal process; a rejected buyer's contract is voided and the deposit returned, and the seller returns to the market. This finality is one more reason it's worth confirming your DTI and reserve numbers against a specific building's typical requirements (via your broker, or by modeling the math yourself in the [co-op calculator](/coop/)) before investing weeks assembling a package for a building where approval is unlikely.
+Co-op boards are not required to give a reason for rejecting an applicant, and in practice rarely do. The 2026 timeline law didn't change that. There's generally no formal appeal process; a rejected buyer's contract is voided and the deposit returned, and the seller returns to the market. This finality is one more reason it's worth confirming your DTI and reserve numbers against a specific building's typical requirements (via your broker, or by modeling the math yourself in the [co-op calculator](/coop/)) before investing weeks assembling a package for a building where approval is unlikely.

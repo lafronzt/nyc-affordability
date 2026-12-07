@@ -2,6 +2,31 @@
 
 Multi-file changes, newest first. Each entry gives the user-visible effect and how it was validated.
 
+## 2026-12-07: Workflows: tests run on pull requests
+
+**What changed**
+- New `Test` workflow runs `npm test` and `npm run build` on pull requests, pushes to `main`, and on demand.
+- The PMMS and AMI jobs start it on their branch after pushing (`gh workflow run`, with `actions: write`), because PRs opened with the workflow token don't trigger `pull_request`. A rate update will show a failing check until guide examples and goldens are updated.
+- The check does not block merging until `test` is made a required status check in the `main` ruleset.
+
+**Validation**
+- `bash -n` and a YAML parse locally; `npm ci`, `npm test`, `npm run build` on Node 22. Not yet run on GitHub.
+
+## 2026-12-07: Fix: stale 7.40% guide examples and Section 8 payment standards
+
+**User-visible changes**
+- `main` had 17 failing tests: the PMMS PRs after #112 merged without recomputing guide examples or `afford` goldens. Seven guides, three glossary examples, and the `/coop/` and `/condo/` rate hints now use 7.21% (week of December 3, 2026).
+- Section 8 glossary uses NYCHA's January 1, 2026 schedules.
+- Rent freeze lawsuit dismissal (November 25), Co-op Application Timeline Law, pied-à-terre appeal and exemption deadline added.
+- 12 new glossary terms, linked from existing guides and entries.
+
+**Not re-verified**
+- Neighborhood and borough market figures, tax constants for 2027, and `ASSUMPTIONS` entries with `lastVerified: null`.
+- The co-op timeline law is cited to Brick Underground, not the statute text.
+
+**Validation**
+- `npm test` 408/408; `npm run build`.
+
 ## 2026-10-14: Data: default mortgage rate 7.28% → 7.40% (PMMS, week of October 8, 2026)
 
 **User-visible changes**

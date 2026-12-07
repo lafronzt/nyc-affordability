@@ -2,7 +2,7 @@
 title: "Good Cause Eviction in NYC, Explained"
 metaDescription: "NY's Good Cause Eviction law protects many NYC market-rate tenants. See who's covered, the 8.38% local rent standard, notice rules, and a worked rent example."
 intro: "Since April 20, 2024, a lot of NYC tenants in market-rate apartments have had something they never had before: a landlord who needs a reason to end the tenancy, and a legal yardstick for what counts as an unreasonable rent increase. It isn't rent stabilization and it isn't a hard rent cap. Here's who's covered, how the local rent standard works, and what a tenant can actually do with it."
-updated: "2026-10-03"
+updated: "2026-12-07"
 category: "renting"
 sources:
   - label: "NYC Department of Housing Preservation and Development: Good Cause Eviction"
@@ -23,6 +23,7 @@ relatedTerms:
   - renewal-lease
   - rent-stabilization
   - rent-guidelines-board
+  - good-cause-eviction
 cta:
   heading: "Check whether the new rent still fits"
   body: "Even a 'reasonable' increase under Good Cause can blow a budget. Run the renewal rent against your income in the rent calculator before you sign."
