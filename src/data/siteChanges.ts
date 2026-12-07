@@ -42,7 +42,7 @@ export const SITE_CHANGES: SiteChange[] = [
     wrong: 'Seven guides, three glossary examples, and the rate hints on /coop/ and /condo/ still quoted 7.40% (October 8). The rates guide said a $150,000 income supported about $415,000 for a co-op and $551,000 for a condo.',
     right: 'They now use 7.21% (December 3): about $423,000 for a co-op and $561,000 for a condo. Calculator results were already at the current rate.',
     affects: ['/coop/', '/condo/', '/guides/how-mortgage-rates-affect-nyc-affordability/', '/guides/income-needed-to-buy-nyc-apartment/', '/guides/coop-board-reserve-requirements/', '/guides/how-much-down-payment-nyc-apartment/', '/guides/rent-vs-buy-nyc/', '/guides/condo-common-charges-explained/', '/guides/coop-maintenance-explained/', '/glossary/rate-lock/', '/glossary/mortgage-points/', '/glossary/private-mortgage-insurance-pmi/'],
-    pr: null,
+    pr: 132,
     logHeading: '2026-12-07: Fix: stale 7.40% guide examples and Section 8 payment standards',
   },
   {
@@ -53,7 +53,7 @@ export const SITE_CHANGES: SiteChange[] = [
     wrong: 'It said standards reset each July and cited a July 2025 schedule, with $2,762 as the 1-bedroom figure in a new-rental example.',
     right: 'NYCHA\'s current schedules took effect January 1, 2026. The 1-bedroom standard is $2,734 for new rentals and transfers; $2,762 applies to annual recertifications.',
     affects: ['/glossary/housing-choice-voucher-section-8/'],
-    pr: null,
+    pr: 132,
     logHeading: '2026-12-07: Fix: stale 7.40% guide examples and Section 8 payment standards',
   },
   {
@@ -62,7 +62,7 @@ export const SITE_CHANGES: SiteChange[] = [
     title: 'Rent freeze upheld, co-op board deadlines, pied-à-terre litigation',
     summary: 'A state judge dismissed the landlords\' challenge to the 0% rent freeze on November 25, 2026. The co-op board guide now covers the application deadlines in effect since July 28, 2026. The pied-à-terre guide covers the November 4 appeals ruling and the passed exemption deadline.',
     affects: ['/glossary/rent-guidelines-board/', '/guides/nyc-rent-stabilization-explained/', '/guides/coop-board-approval-process/', '/guides/nyc-pied-a-terre-tax-explained/'],
-    pr: null,
+    pr: 132,
   },
   {
     date: '2026-12-07',
@@ -70,7 +70,7 @@ export const SITE_CHANGES: SiteChange[] = [
     title: '12 new glossary terms',
     summary: 'Good Cause Eviction, SCRIE/DRIE, succession rights, the co-op application timeline law, recognition agreements, land lease buildings, right of first refusal, loan-to-value, the conforming loan limit, the pied-à-terre tax, the co-op/condo abatement, and Housing Connect.',
     affects: ['/glossary/'],
-    pr: null,
+    pr: 132,
   },
   {
     date: '2026-11-30',
