@@ -2,6 +2,18 @@
 
 Multi-file changes, newest first. Each entry gives the user-visible effect and how it was validated.
 
+## 2026-12-16: Data: tax tables updated to tax year 2027
+
+**User-visible changes**
+- `/required-salary/`, `/salary/` and `/salary/[amount]/` use 2027 figures: federal brackets and standard deduction (IRS Rev. Proc. 2026-35), Social Security wage base $192,300, 401(k) $25,500, HSA $4,500/$9,000, health FSA $3,500, commuter $350/month, NY Paid Family Leave 0.452% (cap $451.81), and the second 0.1-point cut to NY State's bottom five rates. At $100,000 single, take-home moves from about $70,436 to $70,769 a year; the city tax guide example is updated to match.
+- `salaryTaxConstants2026.ts` renamed to `salaryTaxConstants2027.ts`.
+
+**Not re-verified**
+- NY State thresholds/standard deduction and NYC brackets are carried over from 2026 (2027 IT-201 instructions not yet published). Social Security, 401(k), HSA and PFL figures come from secondary summaries; the federal SALT cap ($40,804) and phaseout ($510,050) are calculated from the 1% annual step.
+
+**Validation**
+- `npm run build`; `npm test` has the same 17 failures as `main` after the 7.23% PMMS bump (#134), none in tax tests.
+
 ## 2026-12-07: Workflows: tests run on pull requests
 
 **What changed**
