@@ -10,13 +10,13 @@ import {
   getDependentCareFsaCap,
 } from '../lib/salaryCalc';
 import type { RequiredSalaryInputs, HsaCoverage, ItemizeChoice } from '../lib/salaryCalc';
-import { TAX_CONSTANTS_2026 } from '../lib/salaryTaxConstants2026';
-import type { FilingStatus } from '../lib/salaryTaxConstants2026';
+import { TAX_CONSTANTS_2027 } from '../lib/salaryTaxConstants2027';
+import type { FilingStatus } from '../lib/salaryTaxConstants2027';
 
 /* ============================================================
    Required Salary Calculator — DOM wiring.
    ============================================================
-   Pure math lives in ../lib/salaryCalc.ts + ../lib/salaryTaxConstants2026.ts;
+   Pure math lives in ../lib/salaryCalc.ts + ../lib/salaryTaxConstants2027.ts;
    this file only reads the form, resolves "use max" toggles into concrete
    dollar figures, calls the solver, and renders the result.
 
@@ -37,7 +37,7 @@ import type { FilingStatus } from '../lib/salaryTaxConstants2026';
    ============================================================ */
 
 const LS_KEY = 'nyc_required_salary_inputs';
-const CONSTANTS = TAX_CONSTANTS_2026;
+const CONSTANTS = TAX_CONSTANTS_2027;
 
 type RetirementPlanType = 'k401' | 'k403b' | 'k457b' | 'pension';
 

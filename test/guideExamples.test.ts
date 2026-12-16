@@ -11,7 +11,7 @@ import { AFFORDABILITY_INDEX } from '../src/data/affordabilityIndex.ts';
 import { defaultRentVsBuyInputs, compareRentVsBuy, breakEvenRent } from '../src/lib/engines/rentVsBuy.ts';
 import { renterMoveCost, defaultRenterMoveInputs } from '../src/lib/engines/moveCost.ts';
 import { computeBreakdown, SALARY_LANDING_PAGE_BASELINE } from '../src/lib/salaryCalc.ts';
-import { TAX_CONSTANTS_2026 } from '../src/lib/salaryTaxConstants2026.ts';
+import { TAX_CONSTANTS_2027 } from '../src/lib/salaryTaxConstants2027.ts';
 
 // Guides quote worked examples in prose ("at 6.95%, a $150,000 income
 // qualifies for about $434K"). Those numbers come from the same engine and
@@ -263,8 +263,8 @@ test('maintenance guide: $150K DTI worked example matches the engine', () => {
 
 test('city tax guide: $100K worked example matches salaryCalc', () => {
   const c = checker('nyc-city-income-tax-explained');
-  const b = computeBreakdown(100_000, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2026);
-  const nyStd = TAX_CONSTANTS_2026.nyState.standardDeduction.single;
+  const b = computeBreakdown(100_000, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2027);
+  const nyStd = TAX_CONSTANTS_2027.nyState.standardDeduction.single;
   const cents = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   c.expect(`standard deduction for a single filer is ${usd(nyStd)}`, 'NY standard deduction');
   c.expect(`$100,000 − ${usd(nyStd)} = **${usd(100_000 - nyStd)}**`, 'city taxable income');

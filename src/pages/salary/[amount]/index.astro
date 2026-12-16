@@ -11,8 +11,8 @@ import { NOINDEX_ROBOTS } from '../../../lib/indexPolicy';
 import { buildBreadcrumbJsonLd } from '../../../lib/breadcrumbs';
 import { fmtMoney, fmtPercent } from '../../../lib/format';
 import { computeBreakdown, SALARY_LANDING_PAGE_BASELINE } from '../../../lib/salaryCalc';
-import { TAX_CONSTANTS_2026 } from '../../../lib/salaryTaxConstants2026';
-import type { FilingStatus } from '../../../lib/salaryTaxConstants2026';
+import { TAX_CONSTANTS_2027 } from '../../../lib/salaryTaxConstants2027';
+import type { FilingStatus } from '../../../lib/salaryTaxConstants2027';
 import { SALARY_AMOUNTS as AMOUNTS, INCOME_AMOUNTS, RENT_PRICES } from '../../../data/priceGrids';
 import { payPeriods } from '../../../lib/payPeriods';
 import { maxAffordableRent, maxAffordablePrice, DEFAULT_ASSUMPTIONS } from '../../../lib/afford';
@@ -38,7 +38,7 @@ export function getStaticPaths() {
 const { amount } = Astro.props;
 const BASELINE = SALARY_LANDING_PAGE_BASELINE;
 
-const breakdown = computeBreakdown(amount, BASELINE, TAX_CONSTANTS_2026);
+const breakdown = computeBreakdown(amount, BASELINE, TAX_CONSTANTS_2027);
 const effectiveRate = amount > 0 ? ((amount - breakdown.netTakeHome) / amount) * 100 : 0;
 
 const FILING_STATUSES: { status: FilingStatus; label: string }[] = [
@@ -47,7 +47,7 @@ const FILING_STATUSES: { status: FilingStatus; label: string }[] = [
   { status: 'headOfHousehold', label: 'Head of Household' },
 ];
 const byFilingStatus = FILING_STATUSES.map(({ status, label }) => {
-  const b = computeBreakdown(amount, { ...BASELINE, filingStatus: status }, TAX_CONSTANTS_2026);
+  const b = computeBreakdown(amount, { ...BASELINE, filingStatus: status }, TAX_CONSTANTS_2027);
   return { label, net: b.netTakeHome, rate: amount > 0 ? ((amount - b.netTakeHome) / amount) * 100 : 0 };
 });
 

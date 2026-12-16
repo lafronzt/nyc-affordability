@@ -9,7 +9,7 @@
    ============================================================ */
 import { maxAffordableRent, maxAffordablePrice, requiredIncomeForPrice, requiredIncomeForRent } from '../lib/afford';
 import { computeBreakdown, SALARY_LANDING_PAGE_BASELINE } from '../lib/salaryCalc';
-import { TAX_CONSTANTS_2026 } from '../lib/salaryTaxConstants2026';
+import { TAX_CONSTANTS_2027 } from '../lib/salaryTaxConstants2027';
 import { fmtMoney, fmtPercent } from '../lib/format';
 
 type Mode = 'income' | 'buy-price' | 'rent-price' | 'salary';
@@ -40,7 +40,7 @@ export function wireMiniCalc() {
       setText('result-standard-income', requiredIncomeForRent({ targetRent: value }).annualIncomeNeeded);
       setText('result-guarantor-income', requiredIncomeForRent({ targetRent: value, incomeMultiplier: 80 }).annualIncomeNeeded);
     } else if (mode === 'salary') {
-      const breakdown = computeBreakdown(value, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2026);
+      const breakdown = computeBreakdown(value, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2027);
       const effectiveRate = value > 0 ? ((value - breakdown.netTakeHome) / value) * 100 : 0;
       setText('result-salary-net', breakdown.netTakeHome);
       setText('result-salary-monthly', breakdown.netTakeHome / 12);

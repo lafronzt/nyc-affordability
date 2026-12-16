@@ -82,7 +82,7 @@ A single NYC resident earns **$100,000** a year, with no 401(k), HSA, or other p
 
 That's about 3.4% of gross salary. The official rate schedule gets the same answer the shortcut way: $1,813 plus 3.876% of the $42,000 over $50,000, or about $3,441.
 
-**Where it fits in the paycheck.** At $100,000, the site's calculator puts federal income tax at $13,170, NY State tax at about $4,860, NYC tax at about $3,441, FICA at $7,650, and NY's mandatory Paid Family Leave and disability deductions at about $443. Take-home: about **$70,436 a year**, or roughly $5,870 a month. The calculator doesn't subtract the $63 school tax credit, so the actual city bill on the return would be a little lower.
+**Where it fits in the paycheck.** At $100,000, the site's calculator puts federal income tax at $12,890, NY State tax at about $4,770, NYC tax at about $3,441, FICA at $7,650, and NY's mandatory Paid Family Leave and disability deductions at about $483. Take-home: about **$70,769 a year**, or roughly $5,900 a month. The calculator doesn't subtract the $63 school tax credit, so the actual city bill on the return would be a little lower.
 
 Same salary, same everything, but living outside the city: the $3,441 city line disappears. That doesn't automatically make a commuter $3,441 richer, though: they may owe income tax where they live, plus the cost of getting to work. See every line for a specific salary on [Salary After Taxes in NYC](/salary/100000/), or reverse the math on the [Required Salary Calculator](/required-salary/).
 

@@ -35,6 +35,14 @@ export interface SiteChange {
 
 export const SITE_CHANGES: SiteChange[] = [
   {
+    date: '2026-12-16',
+    kind: 'data',
+    title: 'Take-home pay calculators updated to 2027 tax tables',
+    summary: 'Federal brackets (single 10% bracket now to $12,800, standard deduction $16,600 single / $33,200 joint / $24,925 head of household), Social Security wage base $184,500 → $192,300, 401(k) limit $24,500 → $25,500, HSA $4,500 self-only / $9,000 family, health FSA $3,400 → $3,500, commuter benefit $340 → $350 a month, NY Paid Family Leave 0.432% → 0.452% (cap $411.91 → $451.81), and the second 0.1-point cut to NY State\'s bottom five rates (for example 3.9% → 3.8%). Federal SALT cap $40,400 → $40,804 is calculated from the 1% annual step in the law. At $100,000 single, take-home moves from about $70,436 to $70,769 a year.',
+    affects: ['/required-salary/', '/salary/', '/guides/nyc-city-income-tax-explained/'],
+    pr: null,
+  },
+  {
     date: '2026-12-11',
     kind: 'data',
     title: 'Default mortgage rate 7.21% → 7.23%',
