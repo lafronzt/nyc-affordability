@@ -91,7 +91,7 @@ src/
 │   ├── afford.ts     Thin wrapper over the engines for build-time pages (/income/, /buy/, neighborhoods)
 │   ├── housingOptions.ts  The /compare/ model, shared by /compare/, scenario A/B, and /plan/
 │   ├── plan.ts, scenarioCompare.ts, profileStore.ts   /plan/ sentences, A/B rows, saved-data store
-│   ├── salaryCalc.ts, salaryTaxConstants2026.ts       Paycheck and tax math
+│   ├── salaryCalc.ts, salaryTaxConstants2027.ts       Paycheck and tax math
 │   ├── amiTable.ts   HPD's AMI chart; marketFigures.ts, dataExport.ts, loadDatasets.ts for /data/
 │   ├── navGroups.ts, footerLinks.ts   Primary nav and footer links (tests keep them complete)
 │   └── adsConfig.ts, adSlots.ts       Ads master switch and AdSense unit IDs
