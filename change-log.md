@@ -2,7 +2,7 @@
 
 Multi-file changes, newest first. Each entry gives the user-visible effect and how it was validated.
 
-## 2026-12-16: Fix: guide examples and goldens recomputed at 7.23%
+## 2026-12-16: Data: guide examples and goldens recomputed at 7.23%
 
 **User-visible changes**
 - The December 10 PMMS update (#134) moved the default rate to 7.23% without recomputing dependent figures, leaving `main` with 17 failing tests (5 `afford` goldens, 12 guide checks). Seven guides, the rate-lock, mortgage-points and PMI glossary examples, and the `/coop/` and `/condo/` rate hints now use 7.23% (week of December 10, 2026).
