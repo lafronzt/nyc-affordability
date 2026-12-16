@@ -2,6 +2,19 @@
 
 Multi-file changes, newest first. Each entry gives the user-visible effect and how it was validated.
 
+## 2026-12-16: Fix: guide examples and goldens recomputed at 7.23%
+
+**User-visible changes**
+- The December 10 PMMS update (#134) moved the default rate to 7.23% without recomputing dependent figures, leaving `main` with 17 failing tests (5 `afford` goldens, 12 guide checks). Seven guides, the rate-lock, mortgage-points and PMI glossary examples, and the `/coop/` and `/condo/` rate hints now use 7.23% (week of December 10, 2026).
+- A $150,000 income now supports about $422,000 for a co-op and $560,000 for a condo. The median co-op now needs about $170K of income. The rates guide's "lost since April" condo figure is about $60,000.
+- `test/afford.test.ts` goldens recaptured at 7.23%. Each moved about 0.2% (DTI ceilings down, required incomes and reserves up), as expected for a 0.02-point rate rise.
+
+**Not re-verified**
+- The rates guide's "a year earlier it was 6.19%" comparison was not re-checked against the December 10 release.
+
+**Validation**
+- `npm test` 408/408; `npm run build`.
+
 ## 2026-12-07: Workflows: tests run on pull requests
 
 **What changed**
