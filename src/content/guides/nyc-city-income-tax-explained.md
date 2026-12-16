@@ -2,7 +2,7 @@
 title: "NYC City Income Tax Explained: Rates, Residency, Take-Home"
 metaDescription: "NYC residents pay a city income tax of 3.078% to 3.876% on top of NY State tax. See the 2026 brackets, who counts as a resident, and what it costs a paycheck."
 intro: "New York City is one of the few places in the country that charges its own income tax on top of the state's. It's a resident tax: live in the five boroughs and it applies to all your income, wherever you earn it; commute in from somewhere else and you don't owe it at all."
-updated: "2026-10-03"
+updated: "2026-12-16"
 category: "income"
 sources:
   - label: "NYS Dept. of Taxation and Finance: IT-2105-I (2026), Instructions for Estimated Tax Payment Voucher for Individuals (2026 New York City tax rates)"
@@ -68,7 +68,7 @@ Employers withhold city tax from residents' paychecks using the state's NYC with
 
 ## Worked example
 
-A single NYC resident earns **$100,000** a year, with no 401(k), HSA, or other pre-tax deductions, and takes the standard deduction. These figures are calculated with this site's own salary calculator, using the 2026 tax rates.
+A single NYC resident earns **$100,000** a year, with no 401(k), HSA, or other pre-tax deductions, and takes the standard deduction. These figures are calculated with this site's own salary calculator, using the 2027 federal and state tax rates and the city rates above, which are unchanged for 2027.
 
 **City taxable income.** The NY State standard deduction for a single filer is $8,000, so state (and city) taxable income is $100,000 − $8,000 = **$92,000**.
 

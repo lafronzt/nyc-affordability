@@ -124,7 +124,7 @@ export interface PaycheckBreakdown {
   additionalMedicare: number;
   fica: number;
 
-  /** Mandatory NY payroll deduction, flat-rate (not user-entered): 0.432% of gross, capped. */
+  /** Mandatory NY payroll deduction, flat-rate (not user-entered): 0.452% of gross, capped. */
   nyPFL: number;
   /** Mandatory NY payroll deduction, flat-rate (not user-entered): $0.60/week cap. */
   nySDI: number;

@@ -242,10 +242,10 @@ test('zero savings goal (pure expense-covering case) still solves', () => {
 // $28,000 mortgage interest, $9,500 property tax (both co-op shareholder
 // shares), $4,000 charitable giving, $0 medical. At this income, federal
 // SALT-eligible = NY state tax (~$9,545 from the base case) + $9,500
-// property tax =~ $19,045, well under the $40,400 cap (no phaseout below
-// $505k MAGI). Federal itemized total =~ $19,045 + $28,000 mortgage interest
+// property tax =~ $19,045, well under the $40,804 cap (no phaseout below
+// $510k MAGI). Federal itemized total =~ $19,045 + $28,000 mortgage interest
 // + charitable-above-the-0.5%-floor =~ $56,000+, comfortably above the
-// $16,100 single standard deduction -> 'auto' should itemize federally and
+// $16,600 single standard deduction -> 'auto' should itemize federally and
 // produce a non-zero W-4 Step 4(b) figure.
 test('itemizing (co-op owner): auto-selects federal itemize and lowers required salary vs. standard', () => {
   const base: RequiredSalaryInputs = {
@@ -326,7 +326,7 @@ test('federal and NY itemize choices are independent under auto (NY excludes sta
   assert.equal(breakdown.fedItemized, false, 'expected federal to still prefer the (larger) standard deduction');
 });
 
-test('SALT cap phases out above $505,000 MAGI and floors at $10,000', () => {
+test('SALT cap phases out above $510,050 MAGI and floors at $10,000', () => {
   const belowThreshold = saltCapAfterPhaseout(400000, TAX_CONSTANTS_2027);
   assert.equal(belowThreshold, TAX_CONSTANTS_2027.federal.salt.cap);
 

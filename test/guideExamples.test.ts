@@ -10,7 +10,7 @@ import { calcMansionTax, calcMortgageRecordingTax } from '../src/lib/calc.ts';
 import { AFFORDABILITY_INDEX } from '../src/data/affordabilityIndex.ts';
 import { defaultRentVsBuyInputs, compareRentVsBuy, breakEvenRent } from '../src/lib/engines/rentVsBuy.ts';
 import { renterMoveCost, defaultRenterMoveInputs } from '../src/lib/engines/moveCost.ts';
-import { computeBreakdown, SALARY_LANDING_PAGE_BASELINE } from '../src/lib/salaryCalc.ts';
+import { computeBreakdown, solveRequiredSalary, SALARY_LANDING_PAGE_BASELINE } from '../src/lib/salaryCalc.ts';
 import { TAX_CONSTANTS_2027 } from '../src/lib/salaryTaxConstants2027.ts';
 
 // Guides quote worked examples in prose ("at 6.95%, a $150,000 income
@@ -256,6 +256,19 @@ test('maintenance guide: $150K DTI worked example matches the engine', () => {
   c.expect(`building with ${usd(maint + 400)} maintenance: only ${usd(budget - maint - 400)} is left`, '+$400 maintenance budget');
   c.expect(`drops to about **${usd(higher, 1000)}**`, 'max price at +$400 maintenance');
   c.expect(`roughly **${usd(base - higher, 1000)}** of purchasing power`, 'purchasing-power cost');
+  c.done();
+});
+
+// ---- how-much-salary-do-you-need-to-live-in-nyc ----
+
+test('salary guide: $54K take-home example matches the Required Salary engine', () => {
+  const c = checker('how-much-salary-do-you-need-to-live-in-nyc');
+  const required = solveRequiredSalary(54_000, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2027);
+  const net120 = computeBreakdown(120_000, SALARY_LANDING_PAGE_BASELINE, TAX_CONSTANTS_2027).netTakeHome;
+  c.expect(`**${usd(required)}/year** (${usd(required / 12)}/month)`, 'required gross');
+  c.expect(`| ~${usd(required)}/year |`, 'table required gross');
+  c.expect(`~${usd(net120)}/year (${usd(net120 / 12)}/month)`, 'net at $120K');
+  c.expect(`about **${usd(120_000 - required, 1000)}/year higher**`, 'gap vs 40x');
   c.done();
 });
 
