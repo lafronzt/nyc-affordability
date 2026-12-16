@@ -7,15 +7,15 @@ import type { FooterColumn } from '../../lib/footerLinks';
 import { CALC_REQUIRED_SALARY, otherCalculators, ALL_GUIDES, EXPLORE_LINKS, STANDARD_ABOUT_COLUMN } from '../../lib/footerLinks';
 import { fmtMoney } from '../../lib/format';
 import { getHealthcareFsaCap, getDependentCareFsaCap } from '../../lib/salaryCalc';
-import { TAX_CONSTANTS_2026 } from '../../lib/salaryTaxConstants2026';
+import { TAX_CONSTANTS_2027 } from '../../lib/salaryTaxConstants2027';
 
 // These caps don't depend on any user selection, so they're rendered at build
 // time instead of populated by client JS (unlike the HSA/401(k) caps, which
 // vary with coverage type / age50 and stay dynamic in required-salary.ts).
-const transitCapMonthly = fmtMoney(TAX_CONSTANTS_2026.commuterBenefit.transitMonthly);
-const parkingCapMonthly = fmtMoney(TAX_CONSTANTS_2026.commuterBenefit.parkingMonthly);
-const healthcareFsaCapAnnual = fmtMoney(getHealthcareFsaCap(TAX_CONSTANTS_2026));
-const dependentCareFsaCapAnnual = fmtMoney(getDependentCareFsaCap(TAX_CONSTANTS_2026));
+const transitCapMonthly = fmtMoney(TAX_CONSTANTS_2027.commuterBenefit.transitMonthly);
+const parkingCapMonthly = fmtMoney(TAX_CONSTANTS_2027.commuterBenefit.parkingMonthly);
+const healthcareFsaCapAnnual = fmtMoney(getHealthcareFsaCap(TAX_CONSTANTS_2027));
+const dependentCareFsaCapAnnual = fmtMoney(getDependentCareFsaCap(TAX_CONSTANTS_2027));
 
 const footerColumns: FooterColumn[] = [
   { heading: 'Calculators', links: otherCalculators(CALC_REQUIRED_SALARY.href!) },

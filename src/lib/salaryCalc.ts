@@ -1,4 +1,4 @@
-import type { FilingStatus, TaxBracket, TaxYearConstants } from './salaryTaxConstants2026';
+import type { FilingStatus, TaxBracket, TaxYearConstants } from './salaryTaxConstants2027';
 
 /* ============================================================
    Required Salary Calculator — reverse paycheck math.

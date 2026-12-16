@@ -1,75 +1,75 @@
 /* ============================================================
-   Tax-year 2026 constants for the Required Salary Calculator
+   Tax-year 2027 constants for the Required Salary Calculator
    (src/lib/salaryCalc.ts). Externalized here, separate from the
    calculation logic, so next year's update is a data swap: copy this
-   file to salaryTaxConstants2027.ts, edit the numbers, and repoint the
+   file to salaryTaxConstants2028.ts, edit the numbers, and repoint the
    import in salaryCalc.ts (or the page that constructs inputs).
 
-   A plain TS module (not tax-constants-2026.json) so it can be
+   A plain TS module (not tax-constants-2027.json) so it can be
    type-checked and so both the Vite build and the plain-Node unit test
-   (see salaryCalc.test.ts) can import it without extra loader config —
-   Node's ESM JSON-import rules currently require an import-attribute
-   Vite doesn't need, which would make the two runtimes disagree on
-   syntax for no benefit here.
+   (see salaryCalc.test.ts) can import it without extra loader config.
 
-   Sources (verified 2026-09-17):
-   - Federal brackets + standard deduction: IRS Rev. Proc. 2025-32
-     (https://www.irs.gov/pub/irs-drop/rp-25-32.pdf) via
-     https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+   Sources (verified 2026-12-16):
+   - Federal brackets + standard deduction, health FSA ($3,500), and
+     commuter benefit ($350/month transit and parking): IRS Rev. Proc.
+     2026-35 (https://www.irs.gov/pub/irs-drop/rp-26-35.pdf) and the IRS
+     release https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts
+     Head-of-household brackets and the single/MFJ tables were read from
+     the Rev. Proc. rate tables. The Rev. Proc. PDF we retrieved still
+     carried a "[Release Date, 2026]" placeholder; re-check against the
+     final published text when convenient.
    - Additional Medicare Tax thresholds ($200k single/HOH, $250k MFJ):
      fixed by statute, not inflation-indexed.
-   - Social Security wage base ($184,500) + 401(k)/HSA limits: IRS 2026
-     COLA adjustments, https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500
-   - NY State brackets + standard deduction: NYS Dept. of Taxation and
-     Finance 2026 rate schedules (aggregated via ustax.tools / nerdwallet
-     NY State tax summaries, cross-checked for internal consistency).
-     The bottom five rates reflect the middle-class cut enacted in the
-     FY2026 state budget (Chapter 59 of the Laws of 2025, Part A): each
-     drops 0.1 point for tax year 2026 (4% -> 3.9%, 4.5% -> 4.4%,
-     5.25% -> 5.15%, 5.5% -> 5.4%, 6% -> 5.9%), with a second 0.1-point
-     cut scheduled for 2027. Bracket thresholds are unchanged. See NYS
-     publication NYS-50-T-NYS (1/26),
-     https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf
-     (verified 2026-09-23). The 6.85% bracket's top differs by filing
-     status ($1,077,550 single, $1,616,450 head of household, $2,155,350
-     joint) per the IT-2105-I (2026) worksheets,
-     https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf (checked
-     2026-10-03; single and HOH previously reused the joint figure).
+   - Social Security wage base ($192,300): SSA announcement of
+     2026-10-14 (reported by secondary sources; SSA's own page returned
+     403 to our fetch, so confirm at https://www.ssa.gov/oact/cola/cbb.html).
+   - 401(k) ($25,500, catch-up $8,500) and HSA ($4,500 self-only, $9,000
+     family, $1,000 catch-up) limits: IRS 2027 COLA notices (HSA from
+     Rev. Proc. 2026-24; 401(k) announced 2026-11-12). The 401(k) and HSA
+     figures come from secondary summaries of those notices.
+   - NY State brackets: thresholds unchanged from 2026. The bottom five
+     rates take the second 0.1-point cut scheduled by the FY2026 state
+     budget (Chapter 59 of the Laws of 2025, Part A): 3.9% -> 3.8%,
+     4.4% -> 4.3%, 5.15% -> 5.05%, 5.4% -> 5.3%, 5.9% -> 5.8%. NYS
+     publication NYS-50-T-NYS (1/27) confirms revised 2027 tables reflect
+     these reductions, https://www.tax.ny.gov/forms/publications/wt/nys50-t-nys.htm
+     (checked 2026-12-16); the single-filer 2027 bracket rates were
+     cross-checked against secondary summaries. The state standard
+     deduction is statutory and not inflation-indexed, so it and the
+     6.85% bracket tops ($1,077,550 single, $1,616,450 HOH, $2,155,350
+     joint) carry over from 2026. As of 2026-12-16 the 2027 IT-201 and
+     IT-2105-I are not yet published, so the carried-over thresholds rest on
+     secondary summaries (e.g. taxmath.org's provisional 2027 table);
+     confirm once the instructions appear (usually January).
    - NYC resident surcharge brackets: NYC's 4-bracket resident schedule
      (3.078% / 3.762% / 3.819% / 3.876%) — fixed dollar thresholds, not
      inflation-indexed; unchanged for many tax years per NY IT-201
-     instructions.
-   - Commuter benefit (transit/parking) + Healthcare FSA limits: IRS 2026
-     COLA adjustments, same annual Rev. Proc. 2025-32 as the federal
-     brackets above (https://www.irs.gov/pub/irs-drop/rp-25-32.pdf).
-   - Dependent Care FSA limit ($7,500): OBBBA §70404, the first permanent
-     increase to this cap since 1986 (previously a fixed, non-indexed
-     $5,000) — effective for plan years beginning in 2026. We don't model
-     Married Filing Separately, so the separate $3,750 MFS cap isn't used.
-   - NY Paid Family Leave rate/cap (0.432%, $411.91/yr): NYS Workers'
-     Compensation Board 2026 announcement,
-     https://www.wcb.ny.gov/content/main/PressRe/paid-family-leave-2026.jsp
+     instructions. Carried over for 2027: NYS-50-T-NYC (1/27) is published
+     with no rate change, and secondary summaries list the same four
+     rates and thresholds (checked 2026-12-16). The official annual
+     schedule appears in the 2027 IT-201 instructions (January).
+   - Dependent Care FSA limit ($7,500): OBBBA §70404, permanent and not
+     indexed. We don't model Married Filing Separately.
+   - NY Paid Family Leave rate/cap (0.452%, $451.81/yr): NYS Workers'
+     Compensation Board 2027 announcement,
+     https://www.wcb.ny.gov/content/main/PressRe/paid-family-leave-2027.jsp
    - NY State Disability Insurance (SDI/DBL) employee contribution cap
-     ($0.60/week = $31.20/year): a long-standing fixed statutory cap under
-     the NY Disability Benefits Law, not inflation-indexed. Modeled as a
-     flat annual constant rather than a real per-paycheck formula — every
-     wage earner above a trivial income hits this cap almost immediately,
-     so computing it more precisely wouldn't change the number for any
-     salary this calculator is realistically used for.
-   - Federal SALT cap ($40,400) and its MAGI phaseout ($505,000 threshold,
-     30 cents per dollar over, $10,000 floor), plus the OBBBA above-the-line
-     charitable deduction for non-itemizers ($1,000 single/HOH, $2,000 MFJ):
-     One Big Beautiful Bill Act (OBBBA), signed 2025, effective tax year
-     2026 — https://www.irs.gov/pub/irs-drop/rp-25-32.pdf and OBBBA §70424
-     (SALT), §70425 (non-itemizer charitable deduction).
+     ($0.60/week = $31.20/year): fixed statutory cap, not indexed.
+     Modeled as a flat annual constant; every wage earner above a trivial
+     income hits it almost immediately.
+   - Federal SALT cap and phaseout: OBBBA §70424 sets $40,000 for 2025
+     and raises the cap and the $500,000 MAGI threshold 1% a year, which
+     gives $40,804 and $510,050 for 2027 (calculated, not quoted from an
+     IRS table; 30 cents per dollar over, $10,000 floor). The OBBBA
+     above-the-line charitable deduction for non-itemizers ($1,000
+     single/HOH, $2,000 MFJ) is statutory and not indexed (§70425).
    - Itemized-deduction floors/ceilings (60%-of-AGI charitable ceiling,
      0.5%-of-AGI charitable floor added by OBBBA, 7.5%-of-AGI medical floor)
      and the $750,000 mortgage acquisition-debt cap ($1M if grandfathered
      pre-12/16/2017): IRC §170(b), §213(a), §163(h)(3) as amended by OBBBA
      and the TCJA. The mortgage acquisition-debt cap is not separately
      enforced here — this tool takes mortgage interest PAID as a direct
-     input rather than a loan balance, so it can't check the underlying
-     debt against the cap; it's surfaced as an assumption instead.
+     input rather than a loan balance; it's surfaced as an assumption.
 
    This tool is scoped to NYC residents only — NY State tax plus the NYC
    resident local surcharge always apply; there is no other-jurisdiction
@@ -136,49 +136,49 @@ export interface TaxYearConstants {
   };
 }
 
-export const TAX_CONSTANTS_2026: TaxYearConstants = {
-  year: 2026,
+export const TAX_CONSTANTS_2027: TaxYearConstants = {
+  year: 2027,
   federal: {
     standardDeduction: {
-      single: 16100,
-      marriedFilingJointly: 32200,
-      headOfHousehold: 24150,
+      single: 16600,
+      marriedFilingJointly: 33200,
+      headOfHousehold: 24925,
     },
     brackets: {
       single: [
-        { upTo: 12400, rate: 0.10 },
-        { upTo: 50400, rate: 0.12 },
-        { upTo: 105700, rate: 0.22 },
-        { upTo: 201775, rate: 0.24 },
-        { upTo: 256225, rate: 0.32 },
-        { upTo: 640600, rate: 0.35 },
+        { upTo: 12800, rate: 0.10 },
+        { upTo: 52025, rate: 0.12 },
+        { upTo: 109125, rate: 0.22 },
+        { upTo: 208325, rate: 0.24 },
+        { upTo: 264550, rate: 0.32 },
+        { upTo: 661375, rate: 0.35 },
         { upTo: Infinity, rate: 0.37 },
       ],
       marriedFilingJointly: [
-        { upTo: 24800, rate: 0.10 },
-        { upTo: 100800, rate: 0.12 },
-        { upTo: 211400, rate: 0.22 },
-        { upTo: 403550, rate: 0.24 },
-        { upTo: 512450, rate: 0.32 },
-        { upTo: 768700, rate: 0.35 },
+        { upTo: 25600, rate: 0.10 },
+        { upTo: 104050, rate: 0.12 },
+        { upTo: 218250, rate: 0.22 },
+        { upTo: 416650, rate: 0.24 },
+        { upTo: 529100, rate: 0.32 },
+        { upTo: 793650, rate: 0.35 },
         { upTo: Infinity, rate: 0.37 },
       ],
       headOfHousehold: [
-        { upTo: 17700, rate: 0.10 },
-        { upTo: 63150, rate: 0.12 },
-        { upTo: 100500, rate: 0.22 },
-        { upTo: 191950, rate: 0.24 },
-        { upTo: 243700, rate: 0.32 },
-        { upTo: 609350, rate: 0.35 },
+        { upTo: 18250, rate: 0.10 },
+        { upTo: 69650, rate: 0.12 },
+        { upTo: 109100, rate: 0.22 },
+        { upTo: 208300, rate: 0.24 },
+        { upTo: 264550, rate: 0.32 },
+        { upTo: 661350, rate: 0.35 },
         { upTo: Infinity, rate: 0.37 },
       ],
     },
-    salt: { cap: 40400, phaseoutStartMagi: 505000, phaseoutRate: 0.30, floor: 10000 },
+    salt: { cap: 40804, phaseoutStartMagi: 510050, phaseoutRate: 0.30, floor: 10000 },
     nonItemizerCharitableCap: { single: 1000, marriedFilingJointly: 2000, headOfHousehold: 1000 },
   },
   fica: {
     socialSecurityRate: 0.062,
-    socialSecurityWageBase: 184500,
+    socialSecurityWageBase: 192300,
     medicareRate: 0.0145,
     additionalMedicareRate: 0.009,
     additionalMedicareThreshold: {
@@ -195,33 +195,33 @@ export const TAX_CONSTANTS_2026: TaxYearConstants = {
     },
     brackets: {
       single: [
-        { upTo: 8500, rate: 0.039 },
-        { upTo: 11700, rate: 0.044 },
-        { upTo: 13900, rate: 0.0515 },
-        { upTo: 80650, rate: 0.054 },
-        { upTo: 215400, rate: 0.059 },
+        { upTo: 8500, rate: 0.038 },
+        { upTo: 11700, rate: 0.043 },
+        { upTo: 13900, rate: 0.0505 },
+        { upTo: 80650, rate: 0.053 },
+        { upTo: 215400, rate: 0.058 },
         { upTo: 1077550, rate: 0.0685 },
         { upTo: 5000000, rate: 0.0965 },
         { upTo: 25000000, rate: 0.103 },
         { upTo: Infinity, rate: 0.109 },
       ],
       marriedFilingJointly: [
-        { upTo: 17150, rate: 0.039 },
-        { upTo: 23600, rate: 0.044 },
-        { upTo: 27900, rate: 0.0515 },
-        { upTo: 161550, rate: 0.054 },
-        { upTo: 323200, rate: 0.059 },
+        { upTo: 17150, rate: 0.038 },
+        { upTo: 23600, rate: 0.043 },
+        { upTo: 27900, rate: 0.0505 },
+        { upTo: 161550, rate: 0.053 },
+        { upTo: 323200, rate: 0.058 },
         { upTo: 2155350, rate: 0.0685 },
         { upTo: 5000000, rate: 0.0965 },
         { upTo: 25000000, rate: 0.103 },
         { upTo: Infinity, rate: 0.109 },
       ],
       headOfHousehold: [
-        { upTo: 12800, rate: 0.039 },
-        { upTo: 17650, rate: 0.044 },
-        { upTo: 20900, rate: 0.0515 },
-        { upTo: 107650, rate: 0.054 },
-        { upTo: 269300, rate: 0.059 },
+        { upTo: 12800, rate: 0.038 },
+        { upTo: 17650, rate: 0.043 },
+        { upTo: 20900, rate: 0.0505 },
+        { upTo: 107650, rate: 0.053 },
+        { upTo: 269300, rate: 0.058 },
         { upTo: 1616450, rate: 0.0685 },
         { upTo: 5000000, rate: 0.0965 },
         { upTo: 25000000, rate: 0.103 },
@@ -252,13 +252,13 @@ export const TAX_CONSTANTS_2026: TaxYearConstants = {
     },
   },
   contributionLimits: {
-    year: 2026,
-    k401: { standard: 24500, catchUp50: 8000 },
-    hsa: { selfOnly: 4400, family: 8750, catchUp55: 1000 },
+    year: 2027,
+    k401: { standard: 25500, catchUp50: 8500 },
+    hsa: { selfOnly: 4500, family: 9000, catchUp55: 1000 },
   },
-  commuterBenefit: { transitMonthly: 340, parkingMonthly: 340 },
-  fsa: { healthcareAnnual: 3400, dependentCareAnnual: 7500 },
-  ny: { pflRate: 0.00432, pflAnnualCap: 411.91, sdiAnnualCap: 31.20 },
+  commuterBenefit: { transitMonthly: 350, parkingMonthly: 350 },
+  fsa: { healthcareAnnual: 3500, dependentCareAnnual: 7500 },
+  ny: { pflRate: 0.00452, pflAnnualCap: 451.81, sdiAnnualCap: 31.20 },
   itemized: {
     charitableAgiCeilingPct: 0.60,
     charitableFloorPct: 0.005,
