@@ -35,6 +35,14 @@ export interface SiteChange {
 
 export const SITE_CHANGES: SiteChange[] = [
   {
+    date: '2026-12-18',
+    kind: 'data',
+    title: 'Default mortgage rate 7.23% → 7.15%',
+    summary: 'Freddie Mac\'s weekly survey put the 30-year fixed at 7.15% as of December 17, 2026. Every calculator and pre-built page now starts from that rate, and guide worked examples were recomputed at it. Lower rates raise what income supports.',
+    affects: ['/coop/', '/condo/', '/compare/', '/buy/', '/income/', '/neighborhoods/', '/affordability-index/'],
+    pr: 139,
+  },
+  {
     date: '2026-12-16',
     kind: 'data',
     title: 'Take-home pay calculators updated to 2027 tax tables',
